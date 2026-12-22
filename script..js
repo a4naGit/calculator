@@ -28,5 +28,9 @@ function operate(num1, num2, operator) {
     return operator;
 }
 
+// Create the functions that 
+// update one of your number variables
+//  when the calculator’s digit buttons are clicked.
+
 
 console.log(operate(2, 200));

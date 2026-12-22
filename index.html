@@ -11,36 +11,40 @@
   <body>
     <h1>Calculator</h1>
 
-    <!-- Create a basic HTML calculator with buttons for each digit and operator (including =). -->
-    <div id="op-btn">
-      <button id="add">Add</button>
-      <button id="sub">Subtract</button>
-      <button id="mul">Multiply</button>
-      <button id="divi">Divide</button>
+    <div id="display-container">
+      <div id="op-btn">
+        <button id="add">Add</button>
+        <button id="sub">Subtract</button>
+        <button id="mul">Multiply</button>
+        <button id="divi">Divide</button>
+      </div>
+
+      <!-- display for the calculator.  -->
+      <div id="display"></div>
     </div>
 
-    <!-- display for the calculator.  -->
+    <!-- dummy numbers  -->
+    <div id="container">
+      <div id="keypad">
+        <div id="col-1">
+          <p>1</p>
+          <p>2</p>
+          <p>3</p>
+        </div>
+        <div id="col-2">
+          <p>4</p>
+          <p>5</p>
+          <p>6</p>
+        </div>
+        <div id="col-3">
+          <p>7</p>
+          <p>8</p>
+          <p>9</p>
+        </div>
+      </div>
 
-    <!-- fill it with some dummy numbers  -->
-    <div id="keypad">
-      <div id="col-1">
-        <p>1</p>
-        <p>2</p>
-        <p>3</p>
-      </div>
-      <div id="col-2">
-        <p>4</p>
-        <p>5</p>
-        <p>6</p>
-      </div>
-      <div id="col-3">
-        <p>7</p>
-        <p>8</p>
-        <p>9</p>
-      </div>
+      <!-- “clear” button. -->
+      <button id="clear">Clear</button>
     </div>
-
-    <!-- Add a “clear” button. -->
-    <button id="clear">Clear</button>
   </body>
 </html>
