@@ -1,0 +1,32 @@
+// add
+function add(a, b, added) {
+    added = a + b;
+    return added;
+}
+// sub
+function sub(a, b, subtracted) {
+    subtracted = b - a;
+    return subtracted;
+}
+// mul
+function mul(a, b, multiplied) {
+    multiplied = a * b;
+    return multiplied;
+}
+// div
+function div(a, b, divided) {
+    divided = a/b;
+    return divided;
+}
+
+//calls ONE of the above functions on the NUMBERS
+function operate(num1, num2, operator) {
+    operator = add(num1, num2);
+    operator = sub(num1, num2);
+    operator = mul(num1, num2);
+    operator = div(num1, num2);
+    return operator;
+}
+
+
+console.log(operate(2, 200));

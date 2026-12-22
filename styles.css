@@ -1,0 +1,43 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#keypad {
+    display: flex;
+    justify-content: space-evenly;
+    background-color: lightgoldenrodyellow;
+}
+
+#col-1, #col-2, #col-3 {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    margin: 10px;
+    background-color: lightgreen;
+}
+
+p {
+    background-color: lightcyan;
+}
+
+#add, #sub, #mul, #divi, #clear {
+    background-color: lightpink;
+    padding: 14px;
+    border: 1px solid lightcoral;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    margin: 10px;
+    width: 10%;
+}
+
+ #add:hover, #sub:hover, #mul:hover, #divi:hover, #clear:hover{
+    cursor: pointer;
+    background-color: rgb(248, 136, 170);
+}
+
+#op-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
