@@ -3,7 +3,7 @@
 }
 
 body {
-  background-color: #1a090d;
+  background-color: #ede8e3 ;
 }
 
 h1 {
@@ -11,14 +11,15 @@ h1 {
   justify-content: center;
   padding: 15px;
   margin: 25px;
-  font-size: 45px;
+  font-size: 50px;
   font-weight: 900;
-  color: #eec170;
+  color: #4d78b1;
   align-items: center;
+  letter-spacing: 2px;
 }
 
 #display {
-  background-color: lightblue;
+  background-color: #4d78b1;
   height: 100px;
   width: 600px;
   border-radius: 15px;
@@ -36,18 +37,18 @@ h1 {
   justify-content: center;
   align-items: center;
   padding: 25px;
+  width: 600px;
 }
 
 #keypad {
   display: flex;
-  justify-content: space-evenly;
-  background-color: #f58549;
-  height: 400px;
-  width: 400px;
+  justify-content: space-between;
+  background-color: lightgray;
+  height: 460px;
+  width: 600px;
   align-content: center;
   justify-content: center;
   border-radius: 10px;
-  border: 10px dashed navajowhite;
 }
 
 #container {
@@ -64,23 +65,23 @@ h1 {
 #col-3 {
   display: flex;
   flex-direction: column;
-  padding: 15px;
-  margin: 10px;
+  padding: 25px;
+  margin: 20px;
+  gap: 40px;
 }
 
-p {
-  background-color: lightcyan;
-  padding: 10px;
-  border: 1px solid rgb(145, 206, 226);
-  border-radius: 5px;
-  width: 90%;
+#num-btn {
+  background-color: #ff9b85;
+  border-radius: 50px;
+  width: 100%;
+  padding: 15px 20px 15px 20px;
   font-size: 25px;
   font-weight: 600;
   display: flex;
   justify-content: center;
 }
 
-p:hover {
+#num-btn:hover {
   cursor: pointer;
   transform: translateY(-5px);
   transition: 0.1s ease-in;
@@ -93,12 +94,13 @@ p:hover {
 #sub,
 #mul,
 #divi,
+#equal,
 #clear {
   background-color: #f2a65a;
   padding: 14px;
   border-radius: 12px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 26px;
   margin: 10px;
   max-width: 100%;
   width: 90px;
@@ -106,10 +108,12 @@ p:hover {
   border: 1px solid wheat;
 }
 
+
 #add:hover,
 #sub:hover,
 #mul:hover,
 #divi:hover,
+#equal:hover,
 #clear:hover {
   cursor: pointer;
   background-color: #ee8e2e;
@@ -119,6 +123,3 @@ p:hover {
   color: white;
 }
 
-#clear {
-  margin-top: 100px;
-}
