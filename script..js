@@ -1,63 +1,80 @@
 const num = document.querySelectorAll("#num-btn");
-const digitA = document.getElementById('digitA');
-const digitB = document.getElementById('digitB');
-const display = document.getElementById('display');
-const result = document.getElementById('equal');
-const clear = document.getElementById('clear');
+const opBtn = document.querySelectorAll(".op-btn");
+const digitA = document.getElementById("digitA");
+const digitB = document.getElementById("digitB");
+const sign = document.getElementById("sign");
+const display = document.getElementById("display");
+const result = document.querySelector(".equal");
+const clear = document.querySelector(".clear");
 
-// use these to update display
-let a;
-let b;
-let operator;
+let a = null;
+let b = null;
+let oper = null;
 
 
-//select all num buttons and when clicked call function a and function b
 num.forEach((btn) => {
   btn.addEventListener("click", () => {
-    a = Number(btn.value);
-    
-    updateAVar(digitA);
-    console.log(a);
-  
+    if (a === null) {
+      a = Number(btn.value);
+      updateAVar(digitA);
+    } else {
+      b = Number(btn.value);
+      updateBVar(digitB);
+    }
   });
 });
 
-// add
-function add(a, b, operator) {
-  operator = a + b;
-  return operator;
+opBtn.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (oper === null) {
+      oper = btn.value;
+      updateOp(oper);
+    }
+  });
+});
+
+result.addEventListener("click", () => {
+  operate();
+  console.log('pressed');
+});
+
+function add(a, b, oper) {
+  oper = a + b;
+  return oper;
 }
-// sub
-function sub(a, b, operator) {
-  operator = b - a;
-  return operator;
+function sub(a, b, oper) {
+  oper = b - a;
+  return oper;
 }
-// mul
-function mul(a, b, operator) {
-  operator = a * b;
-  return operator;
+function mul(a, b, oper) {
+  oper = a * b;
+  return oper;
 }
-// div
-function div(a, b, operator) {
-  operator = a / b;
-  return operator;
+function div(a, b, oper) {
+  oper = a / b;
+  return oper;
 }
 
-//calls ONE of the above functions on the NUMBERS
-function operate(a, b, add, sub, mul, div) {
-  
-  let plus = add(a, b);
-  let minus = sub(a, b);
-  let multiply = mul(a, b);
-  let divide = div(a, b);
+
+function operate(a, b, oper, display) {
+  if(oper === '+') oper = add(a, b);
+  if(oper === '-') oper = sub(a, b);
+  if(oper === '*') oper = mul(a, b);
+  if(oper === '/') oper = div(a, b);
+
+  display.textContent = `${oper}`;
+
 
 }
-
-// when a num btn is clicked
-// update one digit
-// use functions to call
 
 function updateAVar(digitA) {
-   
-   digitA.textContent = `${a}`;
+  digitA.textContent = `${a}`;
+}
+
+function updateBVar(digitB) {
+  digitB.textContent = `${b}`;
+}
+
+function updateOp(oper) {
+  sign.textContent = `${oper}`;
 }

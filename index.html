@@ -10,53 +10,44 @@
   </head>
   <body>
     <div id="case">
-    <h1>Calculator</h1>
+      <h1>Calculator</h1>
 
-    <div id="display-container">
-
-      <!-- display for the calculator.  -->
-      <div id="display">
-
-        <p id="digitA">1</p>
-        <p id="operator">+</p>
-        <p id="digitB">2</p>
-
-      </div>
-      
-      <div id="op-btn">
-        <button id="add">+</button>
-        <button id="sub">−</button>
-        <button id="mul">×</button>
-        <button id="divi">÷</button>
-        <button id="equal">🟰</button>
-        <button id="clear">Clear</button>
-
-      </div>
-
-      
-    </div>
-
-    <!-- dummy numbers  -->
-    <div id="container">
-      <div id="keypad">
-        <div id="col-1">
-          <button id="num-btn" value="1">1</button>
-          <button id="num-btn" value="2">2</button>
-          <button id="num-btn" value="3">3</button>
+      <div id="display-container">
+        <div id="display">
+          <p id="digitA"></p>
+          <p id="sign"></p>
+          <p id="digitB"></p>
         </div>
-        <div id="col-2">
-           <button id="num-btn" value="4" >4</button>
-          <button id="num-btn" value="5">5</button>
-          <button id="num-btn" value="6">6</button>
-        </div>
-        <div id="col-3">
-           <button id="num-btn" value="7">7</button>
-          <button id="num-btn" value="8">8</button>
-          <button id="num-btn" value="9">9</button>
+
+        <div class="op-btn">
+          <button class="add op-btn" value="+">+</button>
+          <button class="sub op-btn" value="-">−</button>
+          <button class="mul op-btn" value="*">×</button>
+          <button class="divi op-btn" value="/">÷</button>
+          <button class="equal op-btn" value="=">🟰</button>
+          <button class="clear">Clear</button>
         </div>
       </div>
-</div>
-      
+
+      <div id="container">
+        <div id="keypad">
+          <div id="col-1">
+            <button id="num-btn" value="1">1</button>
+            <button id="num-btn" value="2">2</button>
+            <button id="num-btn" value="3">3</button>
+          </div>
+          <div id="col-2">
+            <button id="num-btn" value="4">4</button>
+            <button id="num-btn" value="5">5</button>
+            <button id="num-btn" value="6">6</button>
+          </div>
+          <div id="col-3">
+            <button id="num-btn" value="7">7</button>
+            <button id="num-btn" value="8">8</button>
+            <button id="num-btn" value="9">9</button>
+          </div>
+        </div>
+      </div>
     </div>
   </body>
 </html>
