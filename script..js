@@ -1,41 +1,63 @@
 const num = document.querySelectorAll("#num-btn");
+const digitA = document.getElementById('digitA');
+const digitB = document.getElementById('digitB');
+const display = document.getElementById('display');
+const result = document.getElementById('equal');
+const clear = document.getElementById('clear');
+
+// use these to update display
+let a;
+let b;
+let operator;
+
 
 //select all num buttons and when clicked call function a and function b
 num.forEach((btn) => {
-  btn.addEventListener("click", () => (updateAVar(), updateBVar()));
+  btn.addEventListener("click", () => {
+    a = Number(btn.value);
+    
+    updateAVar(digitA);
+    console.log(a);
+  
+  });
 });
 
 // add
-function add(a, b, added) {
-  added = a + b;
-  return added;
+function add(a, b, operator) {
+  operator = a + b;
+  return operator;
 }
 // sub
-function sub(a, b, subtracted) {
-  subtracted = b - a;
-  return subtracted;
+function sub(a, b, operator) {
+  operator = b - a;
+  return operator;
 }
 // mul
-function mul(a, b, multiplied) {
-  multiplied = a * b;
-  return multiplied;
+function mul(a, b, operator) {
+  operator = a * b;
+  return operator;
 }
 // div
-function div(a, b, divided) {
-  divided = a / b;
-  return divided;
+function div(a, b, operator) {
+  operator = a / b;
+  return operator;
 }
 
 //calls ONE of the above functions on the NUMBERS
-function operate(a, b, operator, result) {
-  result = operator(a, b);
-  return result;
+function operate(a, b, add, sub, mul, div) {
+  
+  let plus = add(a, b);
+  let minus = sub(a, b);
+  let multiply = mul(a, b);
+  let divide = div(a, b);
+
 }
 
-// a function that 'updates' a variable(from 4 functions) when a num(button) is clicked and update display(div) to show num
-function updateAVar() {}
+// when a num btn is clicked
+// update one digit
+// use functions to call
 
-// a function that updates b variable when a number is clicked and update display to show num
-function updateBVar() {}
-
-console.log(operate(2, 200));
+function updateAVar(digitA) {
+   
+   digitA.textContent = `${a}`;
+}
