@@ -3,7 +3,7 @@
 }
 
 body {
-  background-color: #ede8e3;
+  background: linear-gradient(to right, wheat, lightpink);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -11,7 +11,7 @@ body {
 }
 
 #case {
-  background-color: #22223b;
+  background-color: #a53860;
   height: 1000px;
   width: 600px;
   border-radius: 25px;
@@ -25,7 +25,7 @@ h1 {
   margin: 25px;
   font-size: 50px;
   font-weight: 900;
-  color: rgb(133, 204, 228);
+  color: #f5cb5c;
   align-items: center;
   letter-spacing: 2px;
 }
@@ -59,7 +59,7 @@ h1 {
 #keypad {
   display: flex;
   justify-content: space-between;
-  background-color: #3d3d4e;
+  background-color: #da627d;
   height: 400px;
   width: 400px;
   align-content: center;
@@ -87,7 +87,7 @@ h1 {
 }
 
 #num-btn {
-  background-color: #ff9b85;
+  background-color: #f5cb5c;
   border-radius: 40px;
   width: 60px;
   padding: 15px;
@@ -101,7 +101,7 @@ h1 {
 
 #num-btn:hover {
   cursor: pointer;
-  transform: translateY(-5px);
+  transform: translateY(-2px);
   transition: 0.1s ease-in;
   background-color: rgb(133, 204, 228);
   color: white;
@@ -114,7 +114,7 @@ h1 {
 .divi,
 .equal,
 .clear {
-  background-color: #ff9b85;
+  background-color: #f5cb5c;
   padding: 14px;
   border-radius: 30px;
   border: none;
@@ -138,6 +138,7 @@ h1 {
 
 .equal:hover {
   background-color: greenyellow;
+  cursor: pointer;
 }
 
 .add:hover,
@@ -146,8 +147,13 @@ h1 {
 .divi:hover {
   cursor: pointer;
   background-color: rgb(133, 204, 228);
-  transform: translateY(-5px);
+  transform: translateY(-2px);
   transition: 0.1s ease-in;
   box-shadow: 0 4px 12px rgb(133, 204, 228, 0.5);
   color: white;
+}
+
+.clear:hover {
+  cursor: pointer;
+  background-color: red;
 }
