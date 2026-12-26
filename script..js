@@ -17,7 +17,7 @@ num.forEach((btn) => {
     if (a === null) {
       a = Number(btn.value);
       updateAVar(digitA);
-    } else {
+    } else if (oper != null) {
       b = Number(btn.value);
       updateBVar(digitB);
     }
@@ -42,19 +42,20 @@ result.addEventListener("click", () => {
 // clear button
 clear.addEventListener("click", () => {
   clearDisplay();
+  
 });
 
 function add(a, b) {
-  return a + b;
+  return Math.round((a + b) * 1000) / 1000;
 }
 function sub(a, b) {
-  return a - b;
+  return Math.round((a - b) * 1000) / 1000;
 }
 function mul(a, b) {
-  return a * b;
+  return Math.round((a * b) * 1000) / 1000;
 }
 function div(a, b) {
-  return a / b;
+  return Math.round((a / b) * 1000) / 1000;
 }
 
 function operate(a, b, oper) {
@@ -66,7 +67,7 @@ function operate(a, b, oper) {
     oper = mul(a, b);
   } else if (oper === "/") {
     if (b === 0) {
-      oper = "Division by 0 not allowed You Donkey.";
+      oper = "Zero day attacks are prohibited ";
     } else {
       oper = div(a, b);
     }
@@ -87,5 +88,11 @@ function updateOp() {
 }
 
 function clearDisplay() {
-  display.textContent = "";
+  display.textContent = '';
+  a = null;
+  b = null;
+  oper = null;
+  updateAVar(digitA);
+  updateBVar(digitB);
+  updateOp();
 }
