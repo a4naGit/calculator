@@ -1,58 +1,46 @@
-//key pad
 const num = document.querySelectorAll("#num-btn");
 
-//operators
-const opBtn = document.querySelectorAll(".op-btn");
+const opBtn = document.querySelectorAll("button.operators");
 
-// display div
 const display = document.getElementById("display");
 
-// equal to for returning result of a oper b
 const result = document.querySelector(".equal");
 
-// clear the contents of display div
 const clear = document.querySelector(".clear");
 
-// use to update display
-
-let a = null; 
-let b = null; 
+let a = "";
+let b = "";
 let oper = null;
 
-// keypad buttons
 num.forEach((btn) => {
   btn.addEventListener("click", () => {
-    if (a === null) {
-      a = Number(btn.value);
-      updateAVar(a);
-    } else if (oper != null) {
-      b = Number(btn.value);
-      updateBVar(b);
+    if (oper === null) {
+      a += btn.value;
+      display.textContent = `${a}`;
+    } else {
+      b += btn.value;
+      display.textContent = `${b}`;
     }
   });
 });
 
-// operator buttons
 opBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
-    if (oper === null && b === null && a != null) {
+    if (oper === null) {
       oper = btn.value;
-      updateOp(oper);
+      display.textContent = `${oper}`;
     }
   });
 });
 
-// equal to button
 result.addEventListener("click", () => {
   operate(a, b, oper);
 });
 
-// clear button
 clear.addEventListener("click", () => {
-  clearDisplay(a, b, oper);
+  clearDisplay();
 });
 
-// math operations
 function add(a, b) {
   return Math.round((a + b) * 1000) / 1000;
 }
@@ -66,8 +54,9 @@ function div(a, b) {
   return Math.round((a / b) * 1000) / 1000;
 }
 
-//operate
 function operate(a, b, oper) {
+  a = Number(a);
+  b = Number(b);
   if (oper === "+") {
     oper = add(a, b);
   } else if (oper === "-") {
@@ -84,21 +73,9 @@ function operate(a, b, oper) {
   display.textContent = `${oper}`;
 }
 
-function updateAVar(a) {
-  display.textContent = `${a}`;
-}
-
-function updateBVar(b) {
-  display.textContent = `${b}`;
-}
-
-function updateOp(oper) {
-  display.textContent = `${oper}`;
-}
-
 function clearDisplay() {
-  display.textContent = '';
-  a = null;
-  b = null;
+  display.textContent = 0;
+  a = "";
+  b = "";
   oper = null;
 }
