@@ -1,14 +1,23 @@
+//key pad
 const num = document.querySelectorAll("#num-btn");
+
+//operators
 const opBtn = document.querySelectorAll(".op-btn");
-const digitA = document.getElementById("digitA");
-const digitB = document.getElementById("digitB");
-const sign = document.getElementById("sign");
+
+// display div
 const display = document.getElementById("display");
+
+// equal to for returning result of a oper b
 const result = document.querySelector(".equal");
+
+// clear the contents of display div
 const clear = document.querySelector(".clear");
 
-let a = null;
-let b = null;
+
+// use to update display
+
+let a = null; 
+let b = null; 
 let oper = null;
 
 // keypad buttons
@@ -16,10 +25,10 @@ num.forEach((btn) => {
   btn.addEventListener("click", () => {
     if (a === null) {
       a = Number(btn.value);
-      updateAVar(digitA);
+      updateAVar(a);
     } else if (oper != null) {
       b = Number(btn.value);
-      updateBVar(digitB);
+      updateBVar(b);
     }
   });
 });
@@ -27,9 +36,9 @@ num.forEach((btn) => {
 // operator buttons
 opBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
-    if (oper === null && a != null) {
+    if (oper === null  && b === null && a != null) {
       oper = btn.value;
-      updateOp();
+      updateOp(oper);
     }
   });
 });
@@ -41,10 +50,11 @@ result.addEventListener("click", () => {
 
 // clear button
 clear.addEventListener("click", () => {
-  clearDisplay();
+  clearDisplay(a, b, oper);
   
 });
 
+// math operations
 function add(a, b) {
   return Math.round((a + b) * 1000) / 1000;
 }
@@ -58,6 +68,7 @@ function div(a, b) {
   return Math.round((a / b) * 1000) / 1000;
 }
 
+//operate
 function operate(a, b, oper) {
   if (oper === "+") {
     oper = add(a, b);
@@ -75,16 +86,16 @@ function operate(a, b, oper) {
   display.textContent = `${oper}`;
 }
 
-function updateAVar(digitA) {
-  digitA.textContent = `${a}`;
+function updateAVar(a) {
+  display.textContent = `${a}`;
 }
 
-function updateBVar(digitB) {
-  digitB.textContent = `${b}`;
+function updateBVar(b) {
+  display.textContent = `${b}`;
 }
 
-function updateOp() {
-  sign.textContent = `${oper}`;
+function updateOp(oper) {
+  display.textContent = `${oper}`;
 }
 
 function clearDisplay() {
@@ -92,7 +103,4 @@ function clearDisplay() {
   a = null;
   b = null;
   oper = null;
-  updateAVar(digitA);
-  updateBVar(digitB);
-  updateOp();
 }
