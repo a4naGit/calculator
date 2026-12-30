@@ -13,7 +13,6 @@ const result = document.querySelector(".equal");
 // clear the contents of display div
 const clear = document.querySelector(".clear");
 
-
 // use to update display
 
 let a = null; 
@@ -36,7 +35,7 @@ num.forEach((btn) => {
 // operator buttons
 opBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
-    if (oper === null  && b === null && a != null) {
+    if (oper === null && b === null && a != null) {
       oper = btn.value;
       updateOp(oper);
     }
@@ -51,7 +50,6 @@ result.addEventListener("click", () => {
 // clear button
 clear.addEventListener("click", () => {
   clearDisplay(a, b, oper);
-  
 });
 
 // math operations
@@ -62,7 +60,7 @@ function sub(a, b) {
   return Math.round((a - b) * 1000) / 1000;
 }
 function mul(a, b) {
-  return Math.round((a * b) * 1000) / 1000;
+  return Math.round(a * b * 1000) / 1000;
 }
 function div(a, b) {
   return Math.round((a / b) * 1000) / 1000;
