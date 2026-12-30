@@ -1,24 +1,10 @@
-* {
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    "Open Sans",
-    "Helvetica Neue",
-    sans-serif;
-}
-
 body {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 50px;
+  margin: 24px;
   background-color: rgba(0, 0, 0, 0.9);
+  font-family: sans-serif;
 }
 
 #case {
@@ -34,21 +20,16 @@ h1 {
   display: flex;
   justify-content: center;
   padding: 12px;
-  margin: 12px;
   font-size: 24px;
-  font-weight: 800;
   color: #888;
   align-items: center;
-  letter-spacing: 2px;
 }
 
 #display {
   background-color: rgb(133, 204, 228);
   height: 75px;
   width: 200px;
-  border-radius: 5px;
   display: flex;
-  font-size: 16px;
   padding: 12px 0 0 12px;
   border: 1px solid black;
 }
@@ -65,19 +46,16 @@ h1 {
   justify-content: center;
   align-items: center;
   padding: 12px;
-  max-width: 50px;
   gap: 5px;
 }
 
 #keypad {
   display: flex;
-  justify-content: space-between;
   height: 230px;
   width: 230px;
   align-content: center;
   justify-content: center;
   border-radius: 12px;
-  padding: 12px;
 }
 
 #container {
@@ -111,9 +89,8 @@ h1 {
 #num-btn:hover {
   cursor: pointer;
   transform: translateY(-2px);
-  transition: 0.1s ease-in;
-  background-color: rgb(133, 204, 228);
-  color: white;
+  transition: 0.2s ease-in;
+  background-color: rgb(133, 204, 228, 0.5);
 }
 
 .add,
@@ -124,25 +101,25 @@ h1 {
 .clear {
   background-color: #f5cb5c;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 7px;
   font-weight: 600;
   font-size: 15px;
   color: #112a46;
 }
 
 .clear {
-  font-weight: 900;
   background-color: #f56c4e;
 }
 
-.divi:hover {
+.clear:hover {
+  cursor: pointer;
   background-color: red;
 }
 
 .equal:hover {
   background-color: greenyellow;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(18, 230, 7, 0.9);
+  box-shadow: 0 4px 12px rgba(18, 230, 7, 0.3);
   transform: translateY(-2px);
   transition: 0.1s ease-in;
 }
@@ -155,11 +132,5 @@ h1 {
   background-color: rgb(133, 204, 228);
   transform: translateY(-2px);
   transition: 0.1s ease-in;
-  box-shadow: 0 4px 12px rgba(17, 180, 234, 0.9);
-  color: white;
-}
-
-.clear:hover {
-  cursor: pointer;
-  background-color: red;
+  box-shadow: 0 4px 12px rgba(17, 180, 234, 0.3);
 }
